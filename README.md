@@ -39,7 +39,10 @@
 
 ## Booking conflict rule
 
-<!-- Explain the hasConflict rule and what happens when two sessions overlap. -->
+- Before saving a booking, the app compares the selected session with the user’s confirmed bookings.
+- A conflict occurs when both sessions are on the same date and their time ranges overlap.
+- Different dates don’t conflict, and sessions that end exactly when the next one begins are allowed.
+- If it finds an overlap, the app shows a message and asks the user to cancel the other booking first.
 
 ## My enhancement
 
