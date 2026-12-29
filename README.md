@@ -29,7 +29,9 @@
 
 ## State management
 
-<!-- Explain where server data, login state, and saved filters/profile data live. -->
+- AuthProvider holds the current login information and checks for a saved Supabase session when the app opens.
+- Zustand with AsyncStorage remembers the search text and selected category, even after the app closes.
+- TanStack Query requests app data from Supabase and manages loading, errors, and refreshes.
 
 ## Booking conflict rule
 
