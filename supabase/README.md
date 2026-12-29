@@ -9,29 +9,28 @@ The app reads and writes these Supabase objects:
 | `public.bookings` | The signed in student's bookings, with status and check-in. |
 | `storage.buckets.avatars` | Profile photos, one folder per student id. |
 
-`supabase/migrations/0001_init.sql` creates all of them, adds Row Level
+`migrations/0001_init.sql` creates all of them, adds Row Level
 Security, the seat counters and eight demo sessions.
 
-`supabase/migrations/0002_grants_and_policies.sql` adds the table privileges
+`migrations/0002_grants_and_policies.sql` adds the table privileges
 (GRANT) for the `anon` and `authenticated` roles. PostgreSQL checks the GRANT
 before RLS, so without it every query answers `permission denied for table ...`
-even when the policies are correct. `supabase/setup.sql` combines both files
+even when the policies are correct. `setup.sql` combines both files
 so a fresh project can be initialized in one SQL Editor run.
 
 ## Steps
 
-1. Open the Supabase Dashboard for the project connected to this app
-   (`TutorHub Barimbao`, project reference `mzwcjvecnvqyhowuljgx`). Confirm the
-   selected project before running either SQL file; SQL Editor changes the
-   database currently open in the dashboard.
-2. Go to **SQL Editor → New query**, paste `supabase/checks.sql` and run it.
-   This shows what already exists. Read it first, so you do not create a
-   second, incompatible table.
-3. Open **SQL Editor → New query**, paste the whole of `supabase/setup.sql`,
+1. Open the Supabase Dashboard for the project connected to this app. Confirm
+   the selected project before running SQL; the SQL Editor changes the database
+   currently open in the dashboard.
+2. To inspect the current database first, open **SQL Editor → New query**, paste
+   `checks.sql`, and run it.
+3. Open **SQL Editor → New query**, paste the whole of `setup.sql`,
    and click **Run** once. The file runs as one transaction: if a statement
-   fails, nothing is created and the editor shows the error. It is safe to run
-   again for this fresh project.
-4. Run `supabase/checks.sql` and confirm the tables, policies, RLS and
+   fails, nothing is created and the editor shows the error. It does not drop
+   app tables; it creates or updates the named policies and triggers and adds
+   the demo sessions when their IDs are unused.
+4. Run `checks.sql` and confirm the tables, policies, RLS and
    the `avatars` bucket are listed.
 5. Check **Table Editor**: `profiles`, `sessions` and `bookings` now exist, and
    `sessions` has 8 demo rows.
