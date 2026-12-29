@@ -26,6 +26,10 @@
 
 ## Navigation
 
+- The splash screen appears while the app restores the login session.
+- Signed-out users can open Login or Register.
+- After sign-in, the main tabs are Sessions, My Bookings, and Profile.
+- Session Details and Book Session receive a sessionId so they can load the selected session.
 
 ## State management
 
