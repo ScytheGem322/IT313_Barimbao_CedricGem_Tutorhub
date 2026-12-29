@@ -46,7 +46,7 @@
 
 ## My enhancement
 
-<!-- Describe one enhancement you chose and implemented yourself. -->
+Nearest-first sorting lets students order tutoring sessions by distance from their current location. The Sessions screen requests foreground location when the student selects Nearest. Sessions with saved room coordinates appear from closest to farthest, while sessions without coordinates appear last. If permission is denied or location cannot be read, the list keeps its normal order and displays a message.
 
 ## Run the app
 
@@ -80,4 +80,3 @@ Never place a Supabase service-role or secret key in the app or GitHub.
 - `src/services/` — Supabase access and related services
 - `src/utils/` — validation, filtering, schedule, location, and notification helpers
 - `supabase/` — database setup and policies
-

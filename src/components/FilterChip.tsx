@@ -6,19 +6,29 @@ type FilterChipProps = {
   label: string;
   selected: boolean;
   onPress: () => void;
+  accessibilityLabel?: string;
+  disabled?: boolean;
 };
 
-export function FilterChip({ label, selected, onPress }: FilterChipProps) {
+export function FilterChip({
+  label,
+  selected,
+  onPress,
+  accessibilityLabel,
+  disabled = false,
+}: FilterChipProps) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected }}
-      accessibilityLabel={`${label} category`}
+      accessibilityState={{ selected, disabled }}
+      accessibilityLabel={accessibilityLabel ?? label + ' category'}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.chip,
         selected ? styles.chipSelected : styles.chipIdle,
-        pressed && styles.chipPressed,
+        disabled && styles.chipDisabled,
+        pressed && !disabled && styles.chipPressed,
       ]}
     >
       <Text style={[styles.label, selected ? styles.labelSelected : styles.labelIdle]}>
@@ -45,6 +55,9 @@ const styles = StyleSheet.create({
   },
   chipPressed: {
     opacity: 0.75,
+  },
+  chipDisabled: {
+    opacity: 0.6,
   },
   label: {
     fontSize: typography.small,

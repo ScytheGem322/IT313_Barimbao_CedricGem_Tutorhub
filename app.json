@@ -46,7 +46,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Tutorhub uses your location to check you in near the session room."
+          "locationWhenInUsePermission": "Tutorhub uses your location to sort sessions by distance and check you in near the session room."
         }
       ],
       "expo-notifications",
@@ -60,4 +60,3 @@
     "owner": "marienice"
   }
 }
-

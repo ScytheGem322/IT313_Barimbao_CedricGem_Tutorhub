@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as Location from 'expo-location';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -28,6 +29,8 @@ import { useSessionsQuery } from '@/hooks/useSessions';
 import type { MainTabsParamList, RootStackParamList } from '@/navigation/types';
 import { SESSION_CATEGORIES, type CategoryFilter, type TutoringSession } from '@/types/tutoring';
 import { filterSessions } from '@/utils/filterSessions';
+import type { Coordinates } from '@/utils/haversine';
+import { sortSessionsByDistance } from '@/utils/sortSessionsByDistance';
 import { colors, radius, spacing, typography } from '@/utils/theme';
 
 type SessionsScreenProps = CompositeScreenProps<
@@ -45,13 +48,26 @@ export function SessionsScreen({ navigation }: SessionsScreenProps) {
   const setCategory = useFilterStore((state) => state.setCategory);
   const clearFilters = useFilterStore(selectClearFilters);
 
+  const [sortByNearest, setSortByNearest] = useState(false);
+  const [userCoordinates, setUserCoordinates] = useState<Coordinates | null>(null);
+  const [isLocating, setIsLocating] = useState(false);
+  const [locationMessage, setLocationMessage] = useState<string | null>(null);
+
   const sessionsQuery = useSessionsQuery();
   const sessions = sessionsQuery.data ?? EMPTY_SESSIONS;
 
-  const visibleSessions = useMemo(
+  const filteredSessions = useMemo(
     () => filterSessions(sessions, query, category),
     [sessions, query, category],
   );
+
+  const visibleSessions = useMemo(() => {
+    if (!sortByNearest || userCoordinates === null) {
+      return filteredSessions;
+    }
+
+    return sortSessionsByDistance(filteredSessions, userCoordinates);
+  }, [filteredSessions, sortByNearest, userCoordinates]);
 
   const isFiltering = hasActiveFilters(query, category);
 
@@ -65,6 +81,37 @@ export function SessionsScreen({ navigation }: SessionsScreenProps) {
   const retry = useCallback(() => {
     void sessionsQuery.refetch();
   }, [sessionsQuery]);
+
+  const toggleNearestSort = useCallback(async () => {
+    if (sortByNearest) {
+      setSortByNearest(false);
+      setLocationMessage(null);
+      return;
+    }
+
+    setIsLocating(true);
+    setLocationMessage(null);
+
+    try {
+      const permission = await Location.requestForegroundPermissionsAsync();
+
+      if (permission.status !== 'granted') {
+        setLocationMessage('Location permission was denied. Sessions remain in their current order.');
+        return;
+      }
+
+      const currentLocation = await Location.getCurrentPositionAsync({});
+      setUserCoordinates({
+        latitude: currentLocation.coords.latitude,
+        longitude: currentLocation.coords.longitude,
+      });
+      setSortByNearest(true);
+    } catch {
+      setLocationMessage('Could not get your location. Sessions remain in their current order.');
+    } finally {
+      setIsLocating(false);
+    }
+  }, [sortByNearest]);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -124,6 +171,15 @@ export function SessionsScreen({ navigation }: SessionsScreenProps) {
                     onPress={() => setCategory(filter)}
                   />
                 ))}
+                <FilterChip
+                  label={isLocating ? 'Getting location…' : 'Nearest'}
+                  selected={sortByNearest}
+                  accessibilityLabel="Sort sessions by nearest"
+                  disabled={isLocating}
+                  onPress={() => {
+                    void toggleNearestSort();
+                  }}
+                />
               </ScrollView>
 
               <View style={styles.countRow}>
@@ -143,6 +199,9 @@ export function SessionsScreen({ navigation }: SessionsScreenProps) {
                   </Text>
                 ) : null}
               </View>
+              {locationMessage !== null ? (
+                <Text style={styles.locationMessage}>{locationMessage}</Text>
+              ) : null}
             </View>
           }
           ListEmptyComponent={
@@ -251,6 +310,11 @@ const styles = StyleSheet.create({
   count: {
     fontSize: typography.small,
     fontWeight: '600',
+    color: colors.textMuted,
+  },
+  locationMessage: {
+    marginBottom: spacing.md,
+    fontSize: typography.small,
     color: colors.textMuted,
   },
   reset: {
