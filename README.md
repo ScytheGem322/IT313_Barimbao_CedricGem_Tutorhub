@@ -4,11 +4,17 @@
 
 ## Screenshots
 
-The sessions screenshot is included. Add at least three more screenshots after removing personal information such as email addresses and student IDs.
+### Sessions
 
 ![TutorHub sessions screen](docs/screenshots/sessions.png)
 
-<!-- Add more screenshots here after redacting private details. -->
+### My bookings
+
+![TutorHub bookings screen](docs/screenshots/bookings.png)
+
+### Profile
+
+![TutorHub profile screen with personal details hidden](docs/screenshots/profile.png)
 
 ## Features
 
@@ -66,3 +72,4 @@ Never place a Supabase service-role or secret key in the app or GitHub.
 - `src/services/` — Supabase access and related services
 - `src/utils/` — validation, filtering, schedule, location, and notification helpers
 - `supabase/` — database setup and policies
+
