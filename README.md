@@ -1,66 +1,68 @@
-# Tutorhub
+# TutorHub
 
-Tutorhub is a peer tutoring app for students at USTP Villanueva Campus. Students can find tutoring sessions, make bookings, and manage their profiles.
+<!-- Write the project description in your own words for the assignment. -->
+
+## Screenshots
+
+The sessions screenshot is included. Add at least three more screenshots after removing personal information such as email addresses and student IDs.
+
+![TutorHub sessions screen](docs/screenshots/sessions.png)
+
+<!-- Add more screenshots here after redacting private details. -->
 
 ## Features
 
-- Browse tutoring sessions by subject or tutor
-- Filter sessions by subject area
-- Book a session and review bookings
-- Manage a student profile and profile photo
-- Check in near a session location
+<!-- Describe the features you personally implemented and can explain. -->
 
-## Tech stack
+## Tools and what I used them for
 
-- Expo and React Native
-- TypeScript
-- Supabase Auth, Postgres, and Storage
-- React Navigation and TanStack Query
+<!-- Explain each tool/library's purpose in your own words. -->
 
-## Setup
+## Navigation
 
-1. Install dependencies from the project folder:
+<!-- List the app routes/screens and any route parameters. Check src/navigation/types.ts. -->
 
-   ```bash
-   npm install
-   ```
+## State management
 
-2. Copy `.env.example` to a file named `.env` in the project root. Add your Supabase project URL and public publishable key:
+<!-- Explain where server data, login state, and saved filters/profile data live. -->
+
+## Booking conflict rule
+
+<!-- Explain the hasConflict rule and what happens when two sessions overlap. -->
+
+## My enhancement
+
+<!-- Describe one enhancement you chose and implemented yourself. -->
+
+## Run the app
+
+1. Install dependencies with `npm install`.
+2. Create `.env` in the project root with your Supabase project URL and public key:
 
    ```env
-   EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   EXPO_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
    EXPO_PUBLIC_SUPABASE_ANON_KEY=your-public-publishable-key
    ```
 
-   Use only the public/anon publishable key in the app. Never add a `service_role` or secret key to `.env`.
+3. Set up the database using [`supabase/setup.sql`](supabase/setup.sql). See [`supabase/README.md`](supabase/README.md).
+4. Start Expo with `npx expo start -c`.
 
-3. Set up the Supabase database by running [`supabase/setup.sql`](supabase/setup.sql) in the SQL Editor for your project. See [`supabase/README.md`](supabase/README.md) for details.
+Never place a Supabase service-role or secret key in the app or GitHub.
 
-4. Start Expo:
+## Tests and debugging
 
-   ```bash
-   npx expo start -c
-   ```
+<!-- Run the tests yourself. List the test command, result, and one debugging issue you solved. -->
 
-Scan the QR code with Expo Go. Keep the phone and development computer on the same network.
+## Android preview build
 
-## Useful commands
+<!-- Add your EAS preview build link after you create and verify the build. -->
 
-```bash
-npm run lint
-npm run typecheck
-npm test
-```
+## Project structure
 
-## Project layout
-
-- `src/screens/` — app screens
-- `src/components/` — shared UI components
-- `src/services/` — Supabase data access
-- `src/hooks/` — data and state hooks
-- `src/types/` — app and database types
-- `supabase/` — database setup, policies, and checks
-
-## Security
-
-Local `.env` files are ignored by Git. Keep Supabase secret and service-role keys out of the app and out of GitHub.
+- `src/screens/` — screens
+- `src/components/` — reusable UI components
+- `src/navigation/` — navigation setup and route types
+- `src/hooks/` — app data hooks
+- `src/services/` — Supabase access and related services
+- `src/utils/` — validation, filtering, schedule, location, and notification helpers
+- `supabase/` — database setup and policies
