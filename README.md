@@ -26,7 +26,6 @@
 
 ## Navigation
 
-<!-- List the app routes/screens and any route parameters. Check src/navigation/types.ts. -->
 
 ## State management
 
