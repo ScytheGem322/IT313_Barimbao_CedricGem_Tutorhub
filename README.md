@@ -58,6 +58,13 @@
 - Zustand with AsyncStorage remembers the search text and selected category, even after the app closes.
 - TanStack Query requests app data from Supabase and manages loading, errors, and refreshes.
 
+## Profile editing
+
+- Students can edit their name, 10-digit student ID, bio, program, year level, and campus from the Profile tab.
+- Email is displayed as read-only account information.
+- The app validates profile fields before saving updates to Supabase.
+- A saved profile is loaded again when the student returns to the app, so profile details persist across sessions.
+
 ## Booking conflict rule
 
 - Before saving a booking, the app compares the selected session with the user’s confirmed bookings.
