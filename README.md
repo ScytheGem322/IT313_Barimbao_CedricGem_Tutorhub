@@ -76,6 +76,10 @@
 
 Nearest-first sorting lets students order tutoring sessions by distance from their current location. The Sessions screen requests foreground location when the student selects Nearest. Sessions with saved room coordinates appear from closest to farthest, while sessions without coordinates appear last. If permission is denied or location cannot be read, the list keeps its normal order and displays a message.
 
+## Implementation guide
+
+Read [the project implementation guide](docs/PROJECT_GUIDE.md) for explanations of the app's main flows and data handling.
+
 ## Run the app
 
 1. Install dependencies with `npm install`.
