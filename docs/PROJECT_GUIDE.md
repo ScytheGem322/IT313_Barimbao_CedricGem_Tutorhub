@@ -38,3 +38,10 @@ After a booking is confirmed, the app tries to schedule a local notification for
 Notifications need device permission. If permission is denied, the reminder time has already passed, or the notification API fails, the booking still succeeds. The notification ID is stored on the device with AsyncStorage, not in Supabase. When a booking is cancelled, the app looks up and cancels its reminder.
 
 Related code: `src/utils/notifications.ts`, `src/services/reminderStore.ts`, `src/hooks/useReminder.ts`, and `src/hooks/useBookings.ts`.
+## Supabase data and account access
+
+Supabase Auth identifies the signed-in student. The app uses the public client key, while Row Level Security policies restrict profile and booking rows to their account owner. Session records are readable to signed-in students, and tutor policies limit who can change a session.
+
+The database setup creates `profiles`, `sessions`, and `bookings`, plus the `avatars` storage bucket. `supabase/setup.sql` combines the migrations for a fresh project, and `supabase/checks.sql` helps inspect the tables, policies, and bucket afterward. The app must never contain a service-role or secret key; only the public project URL and publishable key belong in its environment configuration.
+
+Related files: `supabase/README.md`, `supabase/setup.sql`, `supabase/migrations/`, and `src/lib/supabase.ts`.
