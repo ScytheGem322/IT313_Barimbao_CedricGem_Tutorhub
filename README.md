@@ -18,11 +18,26 @@
 
 ## Features
 
-<!-- Describe the features you personally implemented and can explain. -->
+- Browse tutoring sessions, search by tutor or subject, filter by category, and sort by distance.
+- Open session details and book a session with a student ID and study topic.
+- Prevent bookings that overlap with another confirmed session.
+- View bookings, cancel a booking, and check in near the tutoring room.
+- Manage profile information and choose a profile photo from the gallery or camera.
+- Keep search and category filters after closing and reopening the app.
+- Receive a local reminder before a booked tutoring session.
 
 ## Tools and what I used them for
 
-<!-- Explain each tool/library's purpose in your own words. -->
+- **Expo and React Native** — build the Android and iOS mobile app.
+- **TypeScript** — describe screen, session, profile, and booking data types.
+- **React Navigation** — move between sign-in screens, app tabs, session details, and booking.
+- **Supabase** — provide sign-in, the Postgres database, and profile photo storage.
+- **TanStack Query** — load and refresh server data and manage booking changes.
+- **Zustand and AsyncStorage** — save the search and category filter settings on the device.
+- **Expo Location** — read the phone’s location for nearby sorting and session check-in.
+- **Expo Image Picker** — choose or take a profile photo.
+- **Expo Notifications** — schedule and cancel local session reminders.
+- **Jest and React Native Testing Library** — run unit and screen tests.
 
 ## Navigation
 
@@ -80,4 +95,3 @@ Never place a Supabase service-role or secret key in the app or GitHub.
 - `src/services/` — Supabase access and related services
 - `src/utils/` — validation, filtering, schedule, location, and notification helpers
 - `supabase/` — database setup and policies
-
