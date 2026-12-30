@@ -69,7 +69,7 @@ Never place a Supabase service-role or secret key in the app or GitHub.
 
 ## Android preview build
 
-<!-- Add your EAS preview build link after you create and verify the build. -->
+[Download the Android preview APK](https://expo.dev/artifacts/eas/WcGnRHd6dI1GHJW8qhEiWwTWrwwRkE8X3z-Y8FNXJkA.apk)
 
 ## Project structure
 
@@ -80,3 +80,4 @@ Never place a Supabase service-role or secret key in the app or GitHub.
 - `src/services/` — Supabase access and related services
 - `src/utils/` — validation, filtering, schedule, location, and notification helpers
 - `supabase/` — database setup and policies
+
