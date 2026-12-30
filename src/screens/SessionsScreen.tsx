@@ -171,6 +171,10 @@ export function SessionsScreen({ navigation }: SessionsScreenProps) {
                     onPress={() => setCategory(filter)}
                   />
                 ))}
+              </ScrollView>
+
+              <View style={styles.sortRow}>
+                <Text style={styles.sortLabel}>Sort by</Text>
                 <FilterChip
                   label={isLocating ? 'Getting location…' : 'Nearest'}
                   selected={sortByNearest}
@@ -180,7 +184,7 @@ export function SessionsScreen({ navigation }: SessionsScreenProps) {
                     void toggleNearestSort();
                   }}
                 />
-              </ScrollView>
+              </View>
 
               <View style={styles.countRow}>
                 <Text style={styles.count}>
@@ -300,6 +304,17 @@ const styles = StyleSheet.create({
   chipRow: {
     paddingVertical: spacing.md,
     gap: spacing.sm,
+  },
+  sortRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.md,
+  },
+  sortLabel: {
+    fontSize: typography.small,
+    fontWeight: '600',
+    color: colors.textMuted,
   },
   countRow: {
     flexDirection: 'row',
