@@ -80,7 +80,11 @@ Never place a Supabase service-role or secret key in the app or GitHub.
 
 ## Tests and debugging
 
-<!-- Run the tests yourself. List the test command, result, and one debugging issue you solved. -->
+- npm test -- --runInBand — 9 test suites and 49 tests passed.
+- npm run typecheck — TypeScript check completed successfully.
+- npm run lint — lint check completed successfully.
+
+The first parallel Jest run timed out on screen tests. Running the full suite serially with --runInBand completed all 9 suites and 49 tests.
 
 ## Android preview build
 
