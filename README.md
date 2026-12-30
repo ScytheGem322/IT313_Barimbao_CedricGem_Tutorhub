@@ -8,6 +8,8 @@
 
 ![TutorHub sessions screen](docs/screenshots/sessions.png)
 
+![TutorHub sessions sorted by distance](docs/screenshots/sessions-nearest.png)
+
 ### My bookings
 
 ![TutorHub bookings screen](docs/screenshots/bookings.png)
