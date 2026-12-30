@@ -31,3 +31,10 @@ The Profile screen loads the signed-in student's profile from Supabase. Students
 A student can choose a square photo from the gallery or take one with the camera. The app handles cancelled picks and denied permissions separately, uploads a selected photo to the student's folder in the `avatars` bucket, and saves its URL in the profile row. Removing a photo clears the saved URL and restores the default avatar.
 
 Related code: `src/screens/ProfileScreen.tsx`, `src/hooks/useProfile.ts`, `src/services/profileService.ts`, and `src/utils/imagePicker.ts`.
+## Session reminders
+
+After a booking is confirmed, the app tries to schedule a local notification for 30 minutes before the next session occurrence. The reminder title includes the subject; its message includes the tutor and room. Because sessions repeat weekly, the schedule helper moves a past session date forward to its next occurrence.
+
+Notifications need device permission. If permission is denied, the reminder time has already passed, or the notification API fails, the booking still succeeds. The notification ID is stored on the device with AsyncStorage, not in Supabase. When a booking is cancelled, the app looks up and cancels its reminder.
+
+Related code: `src/utils/notifications.ts`, `src/services/reminderStore.ts`, `src/hooks/useReminder.ts`, and `src/hooks/useBookings.ts`.
