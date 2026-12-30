@@ -24,3 +24,10 @@ Nearest sorting and on-site check-in both use the phone's coordinates and the se
 For check-in, the student must be within 200 meters of the room. The app requests foreground location access when Check In is tapped, compares the two coordinates, and saves the check-in time only when the student is inside the allowed radius. Location denial or a location error prevents check-in and gives the student feedback; it does not change the booking.
 
 Related code: `src/screens/SessionDetailsScreen.tsx`, `src/utils/haversine.ts`, and `src/services/bookingsService.ts`.
+## Profile editing and photos
+
+The Profile screen loads the signed-in student's profile from Supabase. Students can update their name, student ID, bio, program, year level, and campus. The email comes from the account and is read-only in this form. The form checks required fields and validates the student ID before saving; successful changes update the screen and remain available after the student signs in again.
+
+A student can choose a square photo from the gallery or take one with the camera. The app handles cancelled picks and denied permissions separately, uploads a selected photo to the student's folder in the `avatars` bucket, and saves its URL in the profile row. Removing a photo clears the saved URL and restores the default avatar.
+
+Related code: `src/screens/ProfileScreen.tsx`, `src/hooks/useProfile.ts`, `src/services/profileService.ts`, and `src/utils/imagePicker.ts`.
