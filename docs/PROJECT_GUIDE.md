@@ -45,3 +45,10 @@ Supabase Auth identifies the signed-in student. The app uses the public client k
 The database setup creates `profiles`, `sessions`, and `bookings`, plus the `avatars` storage bucket. `supabase/setup.sql` combines the migrations for a fresh project, and `supabase/checks.sql` helps inspect the tables, policies, and bucket afterward. The app must never contain a service-role or secret key; only the public project URL and publishable key belong in its environment configuration.
 
 Related files: `supabase/README.md`, `supabase/setup.sql`, `supabase/migrations/`, and `src/lib/supabase.ts`.
+## Validation, tests, and Android preview
+
+Shared validators keep form rules in one place. Login and registration check email and password values; booking checks the student ID and topic; profile editing checks the required name and optional profile fields. Each validator returns a short message for the screen to show beside the related input.
+
+For local development, install dependencies with `npm install`, configure the Supabase environment variables, then start Expo with `npx expo start -c`. The repository's Jest suite covers utility, data-access, authentication, and screen behavior. The Android preview APK is built with the EAS `preview` profile; the current download link is in the README.
+
+Related code: `src/utils/validation.ts`, `src/__tests__/`, `eas.json`, and the README's Run the app and Android preview sections.
