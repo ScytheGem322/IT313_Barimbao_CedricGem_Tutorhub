@@ -10,6 +10,10 @@
 
 ![TutorHub sessions sorted by distance](docs/screenshots/sessions-nearest.png)
 
+### Session details
+
+![TutorHub session details screen](docs/screenshots/session-details.png)
+
 ### My bookings
 
 ![TutorHub bookings screen](docs/screenshots/bookings.png)
