@@ -9,3 +9,11 @@ The Sessions screen first applies the selected category and search text. Search 
 When a student chooses **Nearest**, the app asks for foreground location access and reads the phone's current coordinates. It calculates great-circle distances from that point to each session's saved room coordinates, then shows sessions with coordinates from closest to farthest. Sessions without room coordinates are kept at the end. If location access is denied or the phone cannot provide a location, the app keeps the regular session order and displays a message.
 
 Related code: `src/screens/SessionsScreen.tsx`, `src/utils/filterSessions.ts`, `src/utils/sortSessionsByDistance.ts`, and `src/utils/haversine.ts`.
+
+## Booking and conflict protection
+
+The Book Session screen starts with the student's saved ID and asks for a study topic. Before saving, the form checks that the ID has exactly 10 digits and that the topic has at least 5 characters. The booking hook then checks the student's confirmed bookings for a time conflict.
+
+Two bookings conflict only when they are on the same date and their time ranges overlap. If one session ends exactly when another starts, both are allowed. After the app saves a confirmed booking, it appears in My Bookings. Cancelling changes its status to cancelled, so it no longer counts as an active booking. Supabase also blocks duplicate confirmed bookings for the same session and rejects a booking if that session has no seats left.
+
+Related code: `src/screens/BookSessionScreen.tsx`, `src/hooks/useBookings.ts`, `src/utils/schedule.ts`, and `src/services/bookingsService.ts`.
