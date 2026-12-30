@@ -94,7 +94,7 @@ The first parallel Jest run timed out on screen tests. Running the full suite se
 
 ## Android preview build
 
-[Download the Android preview APK](https://expo.dev/artifacts/eas/WcGnRHd6dI1GHJW8qhEiWwTWrwwRkE8X3z-Y8FNXJkA.apk)
+[Download the Android preview APK](https://expo.dev/artifacts/eas/CaRdTOmA_WwqbKqT5D2k8zMfypU1isU2wnIdNW4Fj_k.apk)
 
 ## Project structure
 
