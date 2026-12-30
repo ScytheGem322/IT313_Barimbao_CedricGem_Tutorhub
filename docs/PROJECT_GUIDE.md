@@ -17,3 +17,10 @@ The Book Session screen starts with the student's saved ID and asks for a study 
 Two bookings conflict only when they are on the same date and their time ranges overlap. If one session ends exactly when another starts, both are allowed. After the app saves a confirmed booking, it appears in My Bookings. Cancelling changes its status to cancelled, so it no longer counts as an active booking. Supabase also blocks duplicate confirmed bookings for the same session and rejects a booking if that session has no seats left.
 
 Related code: `src/screens/BookSessionScreen.tsx`, `src/hooks/useBookings.ts`, `src/utils/schedule.ts`, and `src/services/bookingsService.ts`.
+## Location sorting and check-in
+
+Nearest sorting and on-site check-in both use the phone's coordinates and the session room coordinates. The distance helper uses the Haversine formula to estimate the distance along the Earth's surface and reports it in meters or kilometers.
+
+For check-in, the student must be within 200 meters of the room. The app requests foreground location access when Check In is tapped, compares the two coordinates, and saves the check-in time only when the student is inside the allowed radius. Location denial or a location error prevents check-in and gives the student feedback; it does not change the booking.
+
+Related code: `src/screens/SessionDetailsScreen.tsx`, `src/utils/haversine.ts`, and `src/services/bookingsService.ts`.
